@@ -36,7 +36,12 @@ export default function BooksPage() {
 
   return (
     <>
-      <h1>Katalog Buku</h1>
+      <div className="page-head">
+        <h1>Katalog Buku</h1>
+        {!loading && !error && (
+          <p className="muted">{(data?.total ?? 0).toLocaleString('id-ID')} buku ditemukan</p>
+        )}
+      </div>
       <SearchBar value={q} onSearch={(value) => update({ q: value })} />
       <FilterBar
         subject={subject}
